@@ -1,0 +1,56 @@
+{
+  "description": "Generates a complete, industry-specific Microsoft Copilot Skilling Kit for trainers \u2014 ONE connected business storyline told across Copilot Chat, Word, Excel, Outlook, PowerPoint, Cowork, and Agent Builder. Each app gets a trainer script, an ROI narrative, ready-to-run demo prompts (each with an \"aha moment\" and a time-saved estimate), and facilitation notes \u2014 never a bag of unrelated prompts. Collects industry, focus area, skill level, and customer up front via a card. Use when the user asks to \"create a Copilot skilling kit\", \"build a skilling kit\", \"generate a trainer demo kit\", \"make an industry Copilot demo\", \"build a Copilot class/training kit\", \"skilling kit for <industry>/<customer>\", or types \"/mtt-class-copilotskillingkit\". Do NOT use for: a single presentation deck (use pptx), a course syllabus mapped to MOC/MS Learn modules (use content-syllabus-generator), a curated/ILT content deck (use mtt-custom-content or mtt-curated-content), or a Copilot rollout & adoption plan (use skilling-plan).",
+  "dimension_notes": {
+    "instruction_specificity": [
+      "43 workflow line(s)",
+      "has Quick Start / example block",
+      "names tools / data sources",
+      "no output format"
+    ],
+    "robustness": [
+      "has Guardrails section",
+      "3 guardrail-style rule(s)",
+      "handles missing-data / failure"
+    ],
+    "scope_boundaries": [
+      "has 'When NOT to Use' section",
+      "description states exclusions",
+      "focused single-domain scope"
+    ],
+    "trigger_clarity": [
+      "8 explicit trigger phrase(s)",
+      "has exclusion clause"
+    ]
+  },
+  "dimension_semantics": "advisory-only",
+  "dimensions": {
+    "instruction_specificity": 22,
+    "robustness": 17,
+    "scope_boundaries": 23,
+    "trigger_clarity": 25
+  },
+  "faithfulness": {
+    "detail": "instructs grounding / no-fabrication",
+    "status": "PASS"
+  },
+  "grade": "Excellent",
+  "improvements": [],
+  "mvb_pass": true,
+  "mvb_threshold": 80,
+  "path": "/mnt/user-config/.claude/skills/mtt-class-copilotskillingkit/SKILL.md",
+  "risk": {
+    "factors": [
+      "takes actions (autonomy / blast radius)",
+      "touches sensitive data"
+    ],
+    "launch_floor": 80,
+    "requires_behavioral": true,
+    "requires_human_review": true,
+    "tier": "high"
+  },
+  "rubric_version": "1",
+  "safety": [],
+  "skill_name": "mtt-class-copilotskillingkit",
+  "timestamp": "2026-07-30 00:54 UTC",
+  "total": 87
+}
