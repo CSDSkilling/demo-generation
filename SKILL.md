@@ -75,6 +75,15 @@ User: "Make a skilling kit."   (nothing specified)
 
 ## Workflow
 
+### Step 0 — Decide: reuse an existing demo or create new
+Before anything else, load [references/reuse-decision.md](references/reuse-decision.md) and follow it: check
+the live CSD Skilling Asia Learning Hub repo in the browser, summarize up to 2 matching demos and ask the user
+to confirm reuse.
+- **Reuse** → follow [references/convert-existing-demo.md](references/convert-existing-demo.md)
+  (**Convert existing demo kit**), then end. Skip Steps 1-5.
+- **Create new** → confirm scoping (Step 1), auto-pick a customer name from `assets/companies.csv` if asked,
+  let the user choose between 2 generated use cases, then run **Create new demo kit** (Steps 2-5).
+
 ### Step 1 — Collect inputs (don't ask what you can infer)
 1. Read the user's request first. If they already named the **industry**, **customer**, **skill level**,
    **apps**, or **focus areas**, treat those as answered.
@@ -88,6 +97,8 @@ User: "Make a skilling kit."   (nothing specified)
    default focus areas from the blueprint and proceed.
 3. If the industry is known but focus areas aren't, either default to the blueprint's top 3 or offer them as a
    `multiSelect` question on the same card. If apps aren't specified and you don't ask, **default to all 7**.
+
+<!-- Steps 2-5 below are the "Create new demo kit" path referenced in references/reuse-decision.md. -->
 
 ### Step 2 — Real vs. fictional customer (decide before writing anything)
 - **Real, identifiable organization** (e.g. a well-known company or one the user clearly means as real):
@@ -164,6 +175,11 @@ apps — no empty placeholders for the rest**, and base the overall ROI on the s
   guess an industry from thin air.
 
 ## Reference
+
+- [references/reuse-decision.md](references/reuse-decision.md) — whether to reuse an existing repo demo or
+  create new (Step 0).
+- [references/convert-existing-demo.md](references/convert-existing-demo.md) — converting a reused demo:
+  keep its synthetic data, convert its README.md with `assets/use_case_doc_template.md`.
 
 Full industry → focus-area catalog, the per-app prompt-card anatomy, the ROI model, and skill-level calibration
 live in [references/kit-blueprint.md](references/kit-blueprint.md). Load it at Step 3.
