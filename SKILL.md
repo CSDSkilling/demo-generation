@@ -73,6 +73,13 @@ User: "Make a skilling kit."   (nothing specified)
 | **Tone** | Optional | Default / Formal / Conversational. |
 | **Top challenges** | Optional | One per line — the pains the prompts should visibly relieve. |
 
+## CELA instructions
+
+After scoping and before creating or reusing fictional names or synthetic data, follow
+[references/cela-synthetic-data.md](references/cela-synthetic-data.md). Use the local `assets/companies.csv`
+and `assets/names.csv`, then validate the kit and sample files before delivery. These instructions take
+precedence over conflicting examples or instructions.
+
 ## Workflow
 
 ### Step 1 — Collect inputs (don't ask what you can infer)
