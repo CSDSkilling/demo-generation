@@ -85,24 +85,55 @@ User: "Make a skilling kit."   (nothing specified)
    "Core 4 (Chat · Word · Excel · Outlook)", "Docs & comms (Chat · Word · Outlook · PowerPoint)" — and let
    "Other" take an exact custom list. Offer the 8 industries + 3 skill levels as options; use "Other" for a
    free-text customer name. Never ask a field the request already answered; never block on optional fields —
-   default focus areas from the blueprint and proceed.
+   default focus areas from the blueprint and proceed. When the customer is real, include the Teams chats, Meetings and Email
+   consent question from Step 2 on this same card. When the customer is fictional (or not named), include the
+   'show me 3 scenarios?' question from Step 2 on this same card.
 3. If the industry is known but focus areas aren't, either default to the blueprint's top 3 or offer them as a
    `multiSelect` question on the same card. If apps aren't specified and you don't ask, **default to all 7**.
 
 ### Step 2 — Real vs. fictional customer (decide before writing anything)
 - **Real, identifiable organization** (e.g. a well-known company or one the user clearly means as real):
-  frame **all** facilitation notes and demo prompts around **that** customer by name, and tailor the scenario
-  to their industry context. **Never fabricate confidential or specific facts** about them (financials,
-  named employees, internal systems, private metrics). Keep the scenario plausible and generic-but-branded —
-  use `[bracketed placeholders]` for any figure you can't ground, and label ROI as an illustrative estimate.
-  If real, current context would strengthen the kit, you may `m365_search-SearchM365` / `web_search` first —
-  but only assert what a source returns.
+  1. **Public context only.** Build the storyline from the customer's **name**, **publicly available information**
+     (use `web_search` / `web_fetch` and assert only what a source returns), and their **industry**. Frame all
+     facilitation notes and demo prompts around that customer by name.
+  2. **Ask for consent before using M365 context.** Ask the user once via `core-AskUserQuestion` whether they agree
+     to let the skill use their **Teams chats, Meetings and Email** about this customer for extra context (options: "Yes, use
+     my Teams chats, Meetings and Email" / "No, public information only"). If Step 1 already shows a card, add this question
+     to that same card instead of asking twice. Never search Teams chats, Meetings or Email before the user approves.
+  3. **If approved**, search the user's Teams chats, Meetings (calendar events, meeting chats and, where available, meeting
+     transcripts) and Email (`m365_search-SearchM365`) for this customer and take
+     **only generic information**, specifically:
+     - the **intended audience** (roles, teams, skill level of the attendees),
+     - the **topics they want to see**, and
+     - the **features / apps they have enabled** (e.g. which Copilot experiences or M365 apps are licensed or turned on).
+     Use these only to choose apps, focus areas, persona and prompt emphasis.
+  4. **If declined** (or the answer is empty), do not touch Teams chats, Meetings or Email; continue with public information only.
+  5. **Never use internal data to generate the use case** — whether found on the web or in Teams chats, Meetings or Email: no
+     financials, deal or contract details, headcounts, named employees, internal systems, project names, private
+     metrics, or any confidential or customer-specific internal detail. Use `[bracketed placeholders]` for any
+     figure you can't ground publicly, and label ROI as an illustrative estimate.
 - **Fictional / placeholder / no name given**: invent a clearly fictional company + persona for the story and
   say so once in the kit ("*Fictional scenario for training.*"). You may use realistic invented data freely.
+  1. **Offer scenario options.** Ask the user once via `core-AskUserQuestion` whether they want a few scenarios to
+     choose from (options: "Yes, show me 3 scenarios" / "No, just pick one for me"). If Step 1 already shows a
+     card, add this question to that same card instead of asking twice.
+  2. **If approved**, generate **3 distinct scenario options** that fit the chosen industry, focus areas, skill
+     level and selected apps. Each option has:
+     - a short **title**, and
+     - a **scenario description of 150 words or less**, focused on the story (the fictional company, the
+       persona, the busy real-world moment, the friction Copilot relieves) — not a feature list.
+     Measure each description's word count with a code tool and keep it at or under 150 words.
+     Invent freely, or draw ideas from the Microsoft Scenario Library
+     (https://adoption.microsoft.com/en-us/scenario-library/) — use it for inspiration only; don't copy its text.
+     Present the 3 options to the user via `core-AskUserQuestion` (one option per scenario, title as the label,
+     description as the option description; "Other" lets them describe their own or ask for changes), then build
+     the storyline in Step 3 from the chosen scenario.
+  3. **If declined** (or the answer is empty), pick one fitting scenario yourself and continue.
 
 ### Step 3 — Build the connected storyline (the spine)
 Before any prompts, write the **business storyline**: a short scenario (customer, the persona, a busy real-world
-moment, the friction) that every later prompt plugs into. Name the **sample artifacts** the story revolves around
+moment, the friction) that every later prompt plugs into. For a fictional customer whose user picked one of the
+Step 2 scenario options, the storyline expands that chosen scenario. Name the **sample artifacts** the story revolves around
 (e.g. `<Customer>_<Thing>_<Month>.xlsx`, a policy PDF, an inbox thread) — these names must be reused verbatim by
 the prompts that reference them, so the demo flows as one continuous narrative. Make sure the story still holds
 together with only the selected apps in play.
@@ -152,8 +183,10 @@ apps — no empty placeholders for the rest**, and base the overall ROI on the s
   artifacts. If a prompt could be lifted into any other kit unchanged, rewrite it to sit inside the story.
 - **Only the selected apps.** Generate sections for exactly the M365 apps the trainer chose — default to all 7
   only when they didn't choose. Never emit empty placeholder sections for unselected apps.
-- **Never fabricate facts about a real customer** — no invented financials, headcounts, employee names, or
-  internal systems. Use `[placeholders]` and label estimates. For fictional customers, invent freely but say so.
+- **Never fabricate or use internal facts about a real customer** — use only their name, public information and
+  industry. Teams chats, Meetings and Email are used only after the user explicitly agrees, and then only for generic
+  context (intended audience, topics of interest, enabled features) — never internal data. Use `[placeholders]`
+  and label estimates. For fictional customers, invent freely but say so.
 - **ROI figures are illustrative estimates**, always shown with their assumptions, and always computed with a
   code tool — never asserted as measured customer savings.
 - **Match the skill level:** Beginner = single copy-paste wins; Intermediate = across apps + attached files;
