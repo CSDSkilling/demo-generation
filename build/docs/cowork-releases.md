@@ -24,17 +24,17 @@ different branches use distinct run numbers and do not cancel one another.
 
 ## Local validation
 
-Requires Node.js 22 or later, npm, Git, and network access to Microsoft's
-manifest schema.
+From the repository root, use Node.js 22 or later, npm, Git, and network access
+to Microsoft's manifest schema.
 
 ```text
-npm ci --ignore-scripts
-npm test
-npm run package:cowork -- 1.0.0
+npm --prefix build ci --ignore-scripts
+npm --prefix build test
+npm --prefix build run package:cowork -- 1.0.0
 ```
 
-Outputs are written to `dist/`. Local builds record a null source commit and
-are not published. See `plugin/INSTALL.md` or the copy in the ZIP for Cowork
+Outputs are written to `build/dist/`. Local builds record a null source commit and
+are not published. See `build/plugin/INSTALL.md` or the copy in the ZIP for Cowork
 installation. CI validation does not establish that the plugin installs or
 works in a particular Cowork tenant; test installation and skill discovery in
 a new conversation.

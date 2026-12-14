@@ -39,3 +39,5 @@ A module is one instruction file (markdown, not code) in its own folder under `m
 ## 6. How to share
 
 Raise a pull request to `CSDSkilling/demo-generation` that changes only your module folder. In the description, say what changed and the test you ran. If you can't raise a PR, share your zipped module folder. Nishant and Ning review every change before it's merged.
+
+For Cowork testing, download the plugin ZIP from this repository's prereleases and follow the included `INSTALL.md`.

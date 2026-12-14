@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
       - id: detect
         name: Compare skill folder
-        run: node scripts/skill-changed.mjs
+        run: node build/scripts/skill-changed.mjs
         env:
           PUSH_BEFORE: ${{ github.event.before }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
@@ -32,6 +32,9 @@ jobs:
     if: needs.changes.outputs.skill_changed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: build
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -40,6 +43,7 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+          cache-dependency-path: build/package-lock.json
       - run: npm ci --ignore-scripts
       - run: npm test
       - run: npm run package:cowork -- "1.0.${GITHUB_RUN_NUMBER}"
@@ -47,9 +51,9 @@ jobs:
         with:
           name: cowork-prerelease
           path: |
-            dist/cowork-plugin.zip
-            dist/release-info.json
-            dist/SHA256SUMS.txt
+            build/dist/cowork-plugin.zip
+            build/dist/release-info.json
+            build/dist/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 14
 
@@ -66,8 +70,9 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: cowork-prerelease
-          path: dist
+          path: build/dist
       - name: Publish verified prerelease
         run: node scripts/publish-cowork.mjs
+        working-directory: build
         env:
           GH_TOKEN: ${{ github.token }}

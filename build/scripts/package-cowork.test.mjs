@@ -12,7 +12,7 @@ test("package preserves skill files and points manifest to the bundled skill", a
   const { files, manifest } = await assemble(options);
   assert.equal(manifest.version, options.version);
   assert.equal(manifest.developer.privacyUrl,
-    `https://github.com/${options.repository}/blob/${options.sourceCommit}/docs/plugin-privacy.md`);
+    `https://github.com/${options.repository}/blob/${options.sourceCommit}/build/docs/plugin-privacy.md`);
   assert.ok(files["skills/mtt-class-copilotskillingkit-dev/modules/skilling-kit-builder/kit-blueprint.md"]);
   assert.ok(files["skills/mtt-class-copilotskillingkit-dev/assets/cards/progress-panel.json"]);
 });

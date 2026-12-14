@@ -10,7 +10,7 @@ import MarkdownIt from "markdown-it";
 import { PNG } from "pngjs";
 import { parseDocument } from "yaml";
 
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const skill = "mtt-class-copilotskillingkit-dev";
 const skillPath = `skills/${skill}`;
 const schemaUrl = "https://developer.microsoft.com/json-schemas/teams/v1.28/MicrosoftTeams.schema.json";
@@ -94,18 +94,18 @@ export async function assemble({ version, repository, sourceCommit, sourceRoot =
   if (sourceCommit !== null) assert.match(sourceCommit, /^[0-9a-f]{40}$/, "Invalid source commit");
   const files = {};
   await collect(path.join(sourceRoot, skill), skillPath, files);
-  const manifest = JSON.parse(await readFile(path.join(sourceRoot, "plugin", "cowork-manifest.json"), "utf8"));
+  const manifest = JSON.parse(await readFile(path.join(sourceRoot, "build", "plugin", "cowork-manifest.json"), "utf8"));
   manifest.version = version;
   const sourceRef = sourceCommit ?? "dev-allskill-combined";
   manifest.developer.websiteUrl = `https://github.com/${repository}`;
-  manifest.developer.privacyUrl = `https://github.com/${repository}/blob/${sourceRef}/docs/plugin-privacy.md`;
-  manifest.developer.termsOfUseUrl = `https://github.com/${repository}/blob/${sourceRef}/docs/plugin-terms.md`;
+  manifest.developer.privacyUrl = `https://github.com/${repository}/blob/${sourceRef}/build/docs/plugin-privacy.md`;
+  manifest.developer.termsOfUseUrl = `https://github.com/${repository}/blob/${sourceRef}/build/docs/plugin-terms.md`;
   assert.equal(manifest.$schema, schemaUrl, "Unexpected manifest schema");
   assert.deepEqual(manifest.agentSkills, [{ folder: `./${skillPath}` }], "Manifest must reference the packaged skill");
   files["manifest.json"] = Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`);
   files["color.png"] = icon(192, false);
   files["outline.png"] = icon(32, true);
-  files["INSTALL.md"] = await readFile(path.join(sourceRoot, "plugin", "INSTALL.md"));
+  files["INSTALL.md"] = await readFile(path.join(sourceRoot, "build", "plugin", "INSTALL.md"));
   validateSkill(files);
   return { files, manifest };
 }
@@ -132,7 +132,7 @@ export async function build({ version, repository, sourceCommit }) {
   for (const name of Object.keys(files)) assert.deepEqual(Buffer.from(unpacked[name]), files[name], `Archive mismatch: ${name}`);
   const info = Buffer.from(`${JSON.stringify({ version, sourceCommit, repository, appId: manifest.id, schemaUrl, schemaSha256 }, null, 2)}\n`);
   const sums = Buffer.from(`${hash(zip)}  cowork-plugin.zip\n${hash(info)}  release-info.json\n`);
-  const output = path.join(root, "dist");
+  const output = path.join(root, "build", "dist");
   await mkdir(output, { recursive: true });
   await Promise.all([
     writeFile(path.join(output, "cowork-plugin.zip"), zip),
