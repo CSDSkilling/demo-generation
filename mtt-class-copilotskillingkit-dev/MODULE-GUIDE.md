@@ -9,7 +9,6 @@ A module is one instruction file (markdown, not code) in its own folder under `m
 - **use-case-generation** – Georgia (EMEA) – Step 4, Suggest a use case – 3 use cases (fictional customer) or 1 (real customer)
 - **convert-existing-kit** – Adam (Asia) – Step 6a – kit file + demo files
 - **skilling-kit-builder** – Juliet (Asia) – Step 6b – kit file + demo files
-- **localization** – Rob (Americas) – Step 6, language not English – language applied
 
 ## 2. Make changes only in your own folder
 
