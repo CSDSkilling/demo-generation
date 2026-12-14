@@ -4,6 +4,7 @@
 
 A module is one instruction file (markdown, not code) in its own folder under `modules/`. SKILL.md (the orchestrator) calls your module at a set step and gives it the trainer's inputs. Your module does one job and returns its result to SKILL.md.
 
+- **skill.md** – Nishant (Asia) – all steps – runs the trainer conversation, calls each module and delivers the kit 
 - **customer-name** – Rob (Americas) – Step 1 – name in kit, real or fictional, email domain
 - **repo-lookup** – Adam (Asia) – Step 4, Find an existing demo – 0–2 matching demos
 - **use-case-generation** – Georgia (EMEA) – Step 4, Suggest a use case – 3 use cases (fictional customer) or 1 (real customer)
