@@ -1,0 +1,187 @@
+{
+ "type": "AdaptiveCard",
+ "version": "1.6",
+ "body": [
+  {
+   "type": "Container",
+   "style": "good",
+   "roundedCorners": true,
+   "items": [
+    {
+     "type": "TextBlock",
+     "text": "✅ Ready to build",
+     "size": "Large",
+     "weight": "Bolder",
+     "wrap": true
+    },
+    {
+     "type": "TextBlock",
+     "text": "New 45-minute demo for Fabrikam, Inc. · Manufacturing · Copilot Chat, Word, Excel · English",
+     "wrap": true,
+     "spacing": "Small"
+    },
+    {
+     "type": "TextBlock",
+     "text": "8 inputs · nothing is built until you choose Generate the kit",
+     "size": "Small",
+     "isSubtle": true,
+     "spacing": "None",
+     "wrap": true
+    }
+   ]
+  },
+  {
+   "type": "ColumnSet",
+   "separator": true,
+   "spacing": "Medium",
+   "columns": [
+    {
+     "type": "Column",
+     "width": "24px",
+     "items": [
+      {
+       "type": "TextBlock",
+       "text": "1",
+       "isSubtle": true,
+       "wrap": true
+      }
+     ]
+    },
+    {
+     "type": "Column",
+     "width": "stretch",
+     "items": [
+      {
+       "type": "TextBlock",
+       "text": "Customer",
+       "size": "Small",
+       "isSubtle": true,
+       "wrap": true
+      },
+      {
+       "type": "TextBlock",
+       "text": "Fictional company",
+       "weight": "Bolder",
+       "spacing": "None",
+       "wrap": true
+      }
+     ]
+    },
+    {
+     "type": "Column",
+     "width": "auto",
+     "items": [
+      {
+       "type": "Badge",
+       "text": "You",
+       "style": "Informative",
+       "appearance": "Tint"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "ColumnSet",
+   "separator": true,
+   "spacing": "Small",
+   "columns": [
+    {
+     "type": "Column",
+     "width": "24px",
+     "items": [
+      {
+       "type": "TextBlock",
+       "text": "2",
+       "isSubtle": true,
+       "wrap": true
+      }
+     ]
+    },
+    {
+     "type": "Column",
+     "width": "stretch",
+     "items": [
+      {
+       "type": "TextBlock",
+       "text": "Name in kit",
+       "size": "Small",
+       "isSubtle": true,
+       "wrap": true
+      },
+      {
+       "type": "TextBlock",
+       "text": "Fabrikam, Inc. (fictional · fabrikam.com)",
+       "weight": "Bolder",
+       "spacing": "None",
+       "wrap": true
+      }
+     ]
+    },
+    {
+     "type": "Column",
+     "width": "auto",
+     "items": [
+      {
+       "type": "Badge",
+       "text": "companies.csv",
+       "style": "Informative",
+       "appearance": "Tint"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "ColumnSet",
+   "separator": true,
+   "spacing": "Small",
+   "columns": [
+    {
+     "type": "Column",
+     "width": "24px",
+     "items": [
+      {
+       "type": "TextBlock",
+       "text": "5",
+       "isSubtle": true,
+       "wrap": true
+      }
+     ]
+    },
+    {
+     "type": "Column",
+     "width": "stretch",
+     "items": [
+      {
+       "type": "TextBlock",
+       "text": "Duration",
+       "size": "Small",
+       "isSubtle": true,
+       "wrap": true
+      },
+      {
+       "type": "TextBlock",
+       "text": "45 minutes",
+       "weight": "Bolder",
+       "spacing": "None",
+       "wrap": true
+      }
+     ]
+    },
+    {
+     "type": "Column",
+     "width": "auto",
+     "items": [
+      {
+       "type": "Badge",
+       "text": "Changed",
+       "style": "Warning",
+       "appearance": "Tint"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

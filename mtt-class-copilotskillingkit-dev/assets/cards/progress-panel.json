@@ -1,0 +1,293 @@
+{
+ "type": "AdaptiveCard",
+ "version": "1.6",
+ "body": [
+  {
+   "type": "Container",
+   "style": "accent",
+   "roundedCorners": true,
+   "items": [
+    {
+     "type": "TextBlock",
+     "text": "Step 4 of 6 · Choose",
+     "size": "Large",
+     "weight": "Bolder",
+     "wrap": true
+    },
+    {
+     "type": "TextBlock",
+     "text": "Searching the demo library for a demo you can reuse",
+     "isSubtle": true,
+     "spacing": "None",
+     "wrap": true
+    },
+    {
+     "type": "ColumnSet",
+     "spacing": "Small",
+     "columns": [
+      {
+       "type": "Column",
+       "width": "stretch",
+       "items": [
+        {
+         "type": "TextBlock",
+         "text": "✓ Customer",
+         "size": "Small",
+         "wrap": true,
+         "color": "Good"
+        }
+       ]
+      },
+      {
+       "type": "Column",
+       "width": "stretch",
+       "items": [
+        {
+         "type": "TextBlock",
+         "text": "✓ Scope",
+         "size": "Small",
+         "wrap": true,
+         "color": "Good"
+        }
+       ]
+      },
+      {
+       "type": "Column",
+       "width": "stretch",
+       "items": [
+        {
+         "type": "TextBlock",
+         "text": "✓ Start",
+         "size": "Small",
+         "wrap": true,
+         "color": "Good"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "ColumnSet",
+     "spacing": "Small",
+     "columns": [
+      {
+       "type": "Column",
+       "width": "stretch",
+       "items": [
+        {
+         "type": "TextBlock",
+         "text": "4 · Choose",
+         "size": "Small",
+         "wrap": true,
+         "weight": "Bolder",
+         "color": "Accent"
+        }
+       ]
+      },
+      {
+       "type": "Column",
+       "width": "stretch",
+       "items": [
+        {
+         "type": "TextBlock",
+         "text": "5 · Review",
+         "size": "Small",
+         "wrap": true,
+         "isSubtle": true
+        }
+       ]
+      },
+      {
+       "type": "Column",
+       "width": "stretch",
+       "items": [
+        {
+         "type": "TextBlock",
+         "text": "6 · Build",
+         "size": "Small",
+         "wrap": true,
+         "isSubtle": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "ProgressBar",
+     "value": 3,
+     "max": 6,
+     "color": "Accent",
+     "spacing": "Small"
+    }
+   ]
+  },
+  {
+   "type": "TextBlock",
+   "text": "Your inputs so far",
+   "weight": "Bolder",
+   "spacing": "Medium",
+   "wrap": true
+  },
+  {
+   "type": "Container",
+   "showBorder": true,
+   "roundedCorners": true,
+   "spacing": "Small",
+   "items": [
+    {
+     "type": "TextBlock",
+     "text": "👤 Customer",
+     "weight": "Bolder",
+     "wrap": true
+    },
+    {
+     "type": "FactSet",
+     "spacing": "Small",
+     "facts": [
+      {
+       "title": "Customer",
+       "value": "Fictional company"
+      },
+      {
+       "title": "Name in kit",
+       "value": "Fabrikam, Inc. (fabrikam.com)"
+      },
+      {
+       "title": "Industry",
+       "value": "Manufacturing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "Container",
+   "showBorder": true,
+   "roundedCorners": true,
+   "spacing": "Small",
+   "items": [
+    {
+     "type": "TextBlock",
+     "text": "🧩 Scope",
+     "weight": "Bolder",
+     "wrap": true
+    },
+    {
+     "type": "FactSet",
+     "spacing": "Small",
+     "facts": [
+      {
+       "title": "Products",
+       "value": "Copilot Chat, Word, Excel"
+      },
+      {
+       "title": "Duration",
+       "value": "45 minutes"
+      },
+      {
+       "title": "Language",
+       "value": "English"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "Container",
+   "showBorder": true,
+   "roundedCorners": true,
+   "spacing": "Small",
+   "items": [
+    {
+     "type": "TextBlock",
+     "text": "📝 Content",
+     "weight": "Bolder",
+     "wrap": true
+    },
+    {
+     "type": "FactSet",
+     "spacing": "Small",
+     "facts": [
+      {
+       "title": "Starting point",
+       "value": "Find an existing demo"
+      },
+      {
+       "title": "Requirements",
+       "value": "not set"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "TextBlock",
+   "text": "To change an earlier answer, type it in the box below, e.g. 'change industry to Retail'.",
+   "size": "Small",
+   "isSubtle": true,
+   "spacing": "Small",
+   "wrap": true
+  },
+  {
+   "type": "Container",
+   "style": "warning",
+   "showBorder": true,
+   "roundedCorners": true,
+   "spacing": "Medium",
+   "items": [
+    {
+     "type": "ColumnSet",
+     "columns": [
+      {
+       "type": "Column",
+       "width": "stretch",
+       "items": [
+        {
+         "type": "TextBlock",
+         "text": "Test mode · Routing trace",
+         "weight": "Bolder",
+         "wrap": true
+        }
+       ]
+      },
+      {
+       "type": "Column",
+       "width": "auto",
+       "items": [
+        {
+         "type": "Badge",
+         "text": "Routed OK",
+         "style": "Good",
+         "appearance": "Tint",
+         "icon": "CheckmarkCircle"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "FactSet",
+     "spacing": "Small",
+     "facts": [
+      {
+       "title": "Module",
+       "value": "modules/repo-lookup/repo-lookup.md (LIVE)"
+      },
+      {
+       "title": "Input",
+       "value": "industry = Manufacturing, scenario = none, products = Chat, Word, Excel"
+      },
+      {
+       "title": "Expected",
+       "value": "ok with 1-2 matches, not_found, or needs_input"
+      },
+      {
+       "title": "Returned",
+       "value": "ok: 2 matches"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
