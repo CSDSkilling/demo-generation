@@ -1,0 +1,30 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.28/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.28",
+  "version": "1.0.0",
+  "id": "7ad54fcc-c49a-48bd-bf7a-da202f286b5d",
+  "developer": {
+    "name": "MTT Skilling Kit",
+    "websiteUrl": "https://github.com/rob-foulkrod/demo-generation",
+    "privacyUrl": "https://github.com/rob-foulkrod/demo-generation",
+    "termsOfUseUrl": "https://github.com/rob-foulkrod/demo-generation"
+  },
+  "name": {
+    "short": "MTT Skilling Kit",
+    "full": "MTT Copilot Skilling Kit"
+  },
+  "description": {
+    "short": "Create customer-specific Copilot demo kits.",
+    "full": "A development version of the MTT Copilot skilling kit skill, with its modules, reference material, and approved sample-data files."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#176B87",
+  "agentSkills": [
+    {
+      "folder": "./skills/mtt-class-copilotskillingkit-dev"
+    }
+  ]
+}
